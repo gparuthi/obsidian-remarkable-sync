@@ -25,9 +25,10 @@ All settings are accessible via **Settings → Community plugins → Remarkable 
 | Sync on startup              | toggle   | `false`                          | Run one auto-sync when Obsidian starts                                                          |
 | Periodic auto-sync           | toggle   | `false`                          | Auto-sync on an interval while Obsidian is open                                                 |
 | Auto-sync interval (minutes) | text     | `15`                             | How often to auto-sync (minimum 5)                                                              |
-| Route idle pages to PA       | toggle   | `true`                           | File a transcribed page into the same triage intake voice notes use once it's gone idle         |
-| Idle threshold (minutes)     | text     | `60`                             | How long a page must go unchanged (cloud last-modified time) before it's filed                  |
-| Triage queue directory       | text     | `~/Vaults/personal/triage-queue` | Host path to the shared triage-queue directory                                                  |
+| Hand off finished pages      | toggle   | `true`                           | Export a transcribed page's transcript + metadata as JSON to the handoff folder once it's idle  |
+| Idle threshold (minutes)     | text     | `60`                             | How long a page must go unchanged (cloud last-modified time) before it's handed off             |
+| Handoff folder               | text     | `~/Vaults/personal/triage-queue` | Host path each finished page is exported to as a JSON file                                      |
+| Consumer tag (advanced)      | text     | `-5188649683`                    | Opaque tag in each handoff file for the receiving tool to route on — leave at default           |
 
 ## Automatic sync
 
@@ -76,20 +77,26 @@ pages still missing OCR** rather than restarting the whole notebook, and never d
 pages. (Tip: lower **OCR request delay** to go faster, or raise it if you keep hitting
 rate limits.)
 
-## PA triage routing
+## Handoff
 
-Enable **Route idle pages to PA** (needs OCR transcription also on) to file a page's
-transcription into the same triage-queue intake your voice notes use, once the page
-has gone idle — no manual step to turn a handwritten page into a TODO or note.
+Enable **Hand off finished pages** (needs OCR transcription also on) to export a
+page's transcript + metadata as a JSON file into the **handoff folder** once the page
+has gone idle — no manual step to make a handwritten page available to an external
+tool or agent watching that folder.
 
 - "Idle" is measured from reMarkable's own last-modified timestamp for the notebook,
   not from when the plugin first saw it — a page finished days ago and only just
-  synced/OCR'd today routes immediately rather than waiting out the threshold again.
-- Each page is routed **once per content version**: the dedup key (page id + content
-  hash) is persisted, so it survives a restart. Editing a routed page later makes it
-  eligible again once it settles.
-- A filing failure (e.g. the queue directory is unreachable) is logged and retried on
+  synced/OCR'd today is handed off immediately rather than waiting out the threshold
+  again.
+- Each page is handed off **once per content version**: the dedup key (page id +
+  content hash) is persisted, so it survives a restart. Editing a handed-off page
+  later makes it eligible again once it settles.
+- An export failure (e.g. the handoff folder is unreachable) is logged and retried on
   the next sync; it never blocks or fails the sync itself.
+- The exported JSON shape (`chat_id`/`text`/`source`/`note_id`) and default folder are
+  shaped for the author's own local pipeline; **Consumer tag** is that pipeline's
+  routing field. Point the handoff folder at whatever your own tooling watches, and
+  either use the consumer tag or ignore it and key off `note_id` instead.
 
 ## Image Formats
 

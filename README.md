@@ -80,21 +80,22 @@ stalled without digging through the developer console.
 
 ## Settings
 
-| Setting                      | Default                          | Description                                                                                                                  |
-| ---------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Target folder                | `""` (root)                      | Vault folder for output files                                                                                                |
-| Save images                  | `true`                           | Save rendered page images                                                                                                    |
-| Image format                 | `png`                            | PNG or JPEG                                                                                                                  |
-| Use rmfakecloud              | `false`                          | Connect to a self-hosted rmfakecloud server instead of official cloud                                                        |
-| Server URL                   | `""`                             | Base URL of your rmfakecloud server (only when rmfakecloud is enabled)                                                       |
-| Transcribe pages to markdown | `false`                          | Send each new/changed synced page to a **local** OCR server and assemble one markdown note per notebook (newest page on top) |
-| OCR server URL               | `http://localhost:1250/ocr`      | Endpoint the page image is posted to (only when transcription is enabled)                                                    |
-| OCR request delay (ms)       | `400`                            | Pause between per-page OCR requests to stay under the OCR provider's rate limit (0 disables)                                 |
-| Auto-sync scope              | `Newest in source folder`        | What auto-sync picks up: the newest notebook in the source folder, or every notebook starred (favorited) on the device       |
-| Source folder                | `/2026`                          | Cloud folder auto-sync reads from (ignored when the scope is favorited notebooks)                                            |
-| Route idle pages to PA       | `true`                           | After OCR, file a page that has had no writing activity for the idle threshold into the same triage intake voice notes use   |
-| Idle threshold (minutes)     | `60`                             | How long a page must go unchanged (by cloud-stamped last-modified time) before it's filed                                    |
-| Triage queue directory       | `~/Vaults/personal/triage-queue` | Host path to the shared triage-queue directory (same one the audio-to-action pipeline writes to)                             |
+| Setting                      | Default                          | Description                                                                                                                   |
+| ---------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Target folder                | `""` (root)                      | Vault folder for output files                                                                                                 |
+| Save images                  | `true`                           | Save rendered page images                                                                                                     |
+| Image format                 | `png`                            | PNG or JPEG                                                                                                                   |
+| Use rmfakecloud              | `false`                          | Connect to a self-hosted rmfakecloud server instead of official cloud                                                         |
+| Server URL                   | `""`                             | Base URL of your rmfakecloud server (only when rmfakecloud is enabled)                                                        |
+| Transcribe pages to markdown | `false`                          | Send each new/changed synced page to a **local** OCR server and assemble one markdown note per notebook (newest page on top)  |
+| OCR server URL               | `http://localhost:1250/ocr`      | Endpoint the page image is posted to (only when transcription is enabled)                                                     |
+| OCR request delay (ms)       | `400`                            | Pause between per-page OCR requests to stay under the OCR provider's rate limit (0 disables)                                  |
+| Auto-sync scope              | `Newest in source folder`        | What auto-sync picks up: the newest notebook in the source folder, or every notebook starred (favorited) on the device        |
+| Source folder                | `/2026`                          | Cloud folder auto-sync reads from (ignored when the scope is favorited notebooks)                                             |
+| Hand off finished pages      | `true`                           | Once a page has had no new writing for the idle threshold, export its transcript + metadata as JSON to the handoff folder     |
+| Idle threshold (minutes)     | `60`                             | How long a page must go unchanged (by cloud-stamped last-modified time) before it's handed off                                |
+| Handoff folder               | `~/Vaults/personal/triage-queue` | Host path each finished page is exported to as a JSON file, for whatever external tool watches it                             |
+| Consumer tag (advanced)      | `-5188649683`                    | Opaque tag included in each handoff file for the receiving tool to route on. Leave at the default unless you know you need it |
 
 ### OCR transcription
 
@@ -124,23 +125,31 @@ of a broken link. Notes written before this behavior existed are fixed automatic
 once (on the next plugin load); you can also re-run it anytime with the **Fix OCR
 image links in notes** command.
 
-### PA triage routing
+### Handoff
 
-When **Route idle pages to PA** is enabled (requires OCR transcription also
+When **Hand off finished pages** is enabled (requires OCR transcription also
 enabled), a page that has been transcribed and has had no further writing
-activity for the **idle threshold** is filed into the same triage-queue intake
-your voice notes use — a handwritten page becomes an actionable PA item
-(TODOs, filed notes) with no manual step. "No activity" is measured from
-reMarkable's own last-modified timestamp for the notebook, so a page you
-finished writing days ago and only just synced/OCR'd routes right away rather
-than waiting out the threshold again.
+activity for the **idle threshold** is exported as a JSON file to the
+**handoff folder** — a handwritten page becomes available to whatever
+external tool or agent you point at that folder, with no manual step. "No
+activity" is measured from reMarkable's own last-modified timestamp for the
+notebook, so a page you finished writing days ago and only just synced/OCR'd
+is handed off right away rather than waiting out the threshold again.
 
-Each page is filed **once per version**: routing is deduped by page + content
+Each page is handed off **once per version**: it's deduped by page + content
 hash and that dedup key is persisted, so it survives a restart and a page is
-never filed twice for the same content. Editing a routed page later makes it
-eligible again once it goes idle. A filing failure (e.g. the queue directory
-is unreachable) is logged and retried on the next sync — it never blocks or
-fails the sync itself.
+never exported twice for the same content. Editing a handed-off page later
+makes it eligible again once it goes idle. An export failure (e.g. the
+handoff folder is unreachable) is logged and retried on the next sync — it
+never blocks or fails the sync itself.
+
+The exported JSON's shape (`chat_id`/`text`/`source`/`note_id`) and the
+default handoff folder are shaped to match the author's own local pipeline
+(a home-server "triage queue" that files things for a personal assistant);
+the **consumer tag** setting is that pipeline's routing field. None of this
+is required to use the handoff feature itself — point the handoff folder and
+consumer tag at whatever your own tooling expects, or ignore the tag
+entirely and have your tool key off `note_id` instead.
 
 ## Output Format
 

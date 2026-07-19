@@ -98,7 +98,7 @@ export async function routeIdlePages(plugin: RemarkableSyncPlugin): Promise<Rout
                 routed++
                 plugin.syncLogService.emit(
                     'success',
-                    `${candidate.notebookName} p${candidate.pageIndex + 1}: routed to PA triage (idle)`
+                    `${candidate.notebookName} p${candidate.pageIndex + 1}: handed off (idle)`
                 )
             } catch (error) {
                 log(
@@ -108,7 +108,7 @@ export async function routeIdlePages(plugin: RemarkableSyncPlugin): Promise<Rout
                 )
                 plugin.syncLogService.emit(
                     'error',
-                    `${candidate.notebookName} p${candidate.pageIndex + 1}: triage routing failed — will retry`
+                    `${candidate.notebookName} p${candidate.pageIndex + 1}: handoff failed — will retry`
                 )
                 failed++
             }
