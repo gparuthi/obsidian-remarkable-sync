@@ -9,25 +9,25 @@ All settings are accessible via **Settings → Community plugins → Remarkable 
 
 ## Settings
 
-| Setting                      | Type     | Default                     | Description                                                                                     |
-| ---------------------------- | -------- | --------------------------- | ----------------------------------------------------------------------------------------------- |
-| Target folder                | text     | `""`                        | Vault-relative path where output files are saved. Leave empty for vault root.                   |
-| Save images                  | toggle   | `true`                      | Save rendered page images                                                                       |
-| Image format                 | dropdown | `jpeg`                      | Format for rendered images: JPEG, WebP, or PNG                                                  |
-| Image quality                | slider   | `0.85`                      | Quality for JPEG/WebP (0.1 = smallest, 1.0 = best). Hidden when PNG is selected.                |
-| Use rmfakecloud              | toggle   | `false`                     | Connect to a self-hosted rmfakecloud server instead of the official cloud                       |
-| Server URL                   | text     | `""`                        | Base URL of your rmfakecloud server (only shown when rmfakecloud is enabled)                    |
-| Transcribe pages to markdown | toggle   | `false`                     | OCR each new/changed synced page via a local server and assemble one markdown note per notebook |
-| OCR server URL               | text     | `http://localhost:1250/ocr` | Local endpoint each page image is posted to (only used when transcription is enabled)           |
-| OCR request delay (ms)       | text     | `400`                       | Pause between per-page OCR requests, to stay under the OCR provider rate limit (0 disables)     |
-| Auto-sync scope              | dropdown | `Newest in source folder`   | What auto-sync picks up: the newest notebook in the source folder, or every favorited notebook  |
-| Source folder                | text     | `/2026`                     | Cloud folder auto-sync reads from (ignored when the scope is favorited notebooks)               |
-| Sync on startup              | toggle   | `false`                     | Run one auto-sync when Obsidian starts                                                          |
-| Periodic auto-sync           | toggle   | `false`                     | Auto-sync on an interval while Obsidian is open                                                 |
-| Auto-sync interval (minutes) | text     | `15`                        | How often to auto-sync (minimum 5)                                                              |
-| Route idle pages to PA       | toggle   | `true`                      | File a transcribed page into the same triage intake voice notes use once it's gone idle         |
-| Idle threshold (minutes)     | text     | `60`                        | How long a page must go unchanged (cloud last-modified time) before it's filed                  |
-| Triage queue directory       | text     | `~/Vaults/personal/triage-queue` | Host path to the shared triage-queue directory                                             |
+| Setting                      | Type     | Default                          | Description                                                                                     |
+| ---------------------------- | -------- | -------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Target folder                | text     | `""`                             | Vault-relative path where output files are saved. Leave empty for vault root.                   |
+| Save images                  | toggle   | `true`                           | Save rendered page images                                                                       |
+| Image format                 | dropdown | `jpeg`                           | Format for rendered images: JPEG, WebP, or PNG                                                  |
+| Image quality                | slider   | `0.85`                           | Quality for JPEG/WebP (0.1 = smallest, 1.0 = best). Hidden when PNG is selected.                |
+| Use rmfakecloud              | toggle   | `false`                          | Connect to a self-hosted rmfakecloud server instead of the official cloud                       |
+| Server URL                   | text     | `""`                             | Base URL of your rmfakecloud server (only shown when rmfakecloud is enabled)                    |
+| Transcribe pages to markdown | toggle   | `false`                          | OCR each new/changed synced page via a local server and assemble one markdown note per notebook |
+| OCR server URL               | text     | `http://localhost:1250/ocr`      | Local endpoint each page image is posted to (only used when transcription is enabled)           |
+| OCR request delay (ms)       | text     | `400`                            | Pause between per-page OCR requests, to stay under the OCR provider rate limit (0 disables)     |
+| Auto-sync scope              | dropdown | `Newest in source folder`        | What auto-sync picks up: the newest notebook in the source folder, or every favorited notebook  |
+| Source folder                | text     | `/2026`                          | Cloud folder auto-sync reads from (ignored when the scope is favorited notebooks)               |
+| Sync on startup              | toggle   | `false`                          | Run one auto-sync when Obsidian starts                                                          |
+| Periodic auto-sync           | toggle   | `false`                          | Auto-sync on an interval while Obsidian is open                                                 |
+| Auto-sync interval (minutes) | text     | `15`                             | How often to auto-sync (minimum 5)                                                              |
+| Route idle pages to PA       | toggle   | `true`                           | File a transcribed page into the same triage intake voice notes use once it's gone idle         |
+| Idle threshold (minutes)     | text     | `60`                             | How long a page must go unchanged (cloud last-modified time) before it's filed                  |
+| Triage queue directory       | text     | `~/Vaults/personal/triage-queue` | Host path to the shared triage-queue directory                                                  |
 
 ## Automatic sync
 

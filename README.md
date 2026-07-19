@@ -80,21 +80,21 @@ stalled without digging through the developer console.
 
 ## Settings
 
-| Setting                      | Default                     | Description                                                                                                                  |
-| ---------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Target folder                | `""` (root)                 | Vault folder for output files                                                                                                |
-| Save images                  | `true`                      | Save rendered page images                                                                                                    |
-| Image format                 | `png`                       | PNG or JPEG                                                                                                                  |
-| Use rmfakecloud              | `false`                     | Connect to a self-hosted rmfakecloud server instead of official cloud                                                        |
-| Server URL                   | `""`                        | Base URL of your rmfakecloud server (only when rmfakecloud is enabled)                                                       |
-| Transcribe pages to markdown | `false`                     | Send each new/changed synced page to a **local** OCR server and assemble one markdown note per notebook (newest page on top) |
-| OCR server URL               | `http://localhost:1250/ocr` | Endpoint the page image is posted to (only when transcription is enabled)                                                    |
-| OCR request delay (ms)       | `400`                       | Pause between per-page OCR requests to stay under the OCR provider's rate limit (0 disables)                                 |
-| Auto-sync scope              | `Newest in source folder`   | What auto-sync picks up: the newest notebook in the source folder, or every notebook starred (favorited) on the device       |
-| Source folder                | `/2026`                     | Cloud folder auto-sync reads from (ignored when the scope is favorited notebooks)                                            |
-| Route idle pages to PA       | `true`                      | After OCR, file a page that has had no writing activity for the idle threshold into the same triage intake voice notes use   |
-| Idle threshold (minutes)     | `60`                        | How long a page must go unchanged (by cloud-stamped last-modified time) before it's filed                                   |
-| Triage queue directory       | `~/Vaults/personal/triage-queue` | Host path to the shared triage-queue directory (same one the audio-to-action pipeline writes to)                        |
+| Setting                      | Default                          | Description                                                                                                                  |
+| ---------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Target folder                | `""` (root)                      | Vault folder for output files                                                                                                |
+| Save images                  | `true`                           | Save rendered page images                                                                                                    |
+| Image format                 | `png`                            | PNG or JPEG                                                                                                                  |
+| Use rmfakecloud              | `false`                          | Connect to a self-hosted rmfakecloud server instead of official cloud                                                        |
+| Server URL                   | `""`                             | Base URL of your rmfakecloud server (only when rmfakecloud is enabled)                                                       |
+| Transcribe pages to markdown | `false`                          | Send each new/changed synced page to a **local** OCR server and assemble one markdown note per notebook (newest page on top) |
+| OCR server URL               | `http://localhost:1250/ocr`      | Endpoint the page image is posted to (only when transcription is enabled)                                                    |
+| OCR request delay (ms)       | `400`                            | Pause between per-page OCR requests to stay under the OCR provider's rate limit (0 disables)                                 |
+| Auto-sync scope              | `Newest in source folder`        | What auto-sync picks up: the newest notebook in the source folder, or every notebook starred (favorited) on the device       |
+| Source folder                | `/2026`                          | Cloud folder auto-sync reads from (ignored when the scope is favorited notebooks)                                            |
+| Route idle pages to PA       | `true`                           | After OCR, file a page that has had no writing activity for the idle threshold into the same triage intake voice notes use   |
+| Idle threshold (minutes)     | `60`                             | How long a page must go unchanged (by cloud-stamped last-modified time) before it's filed                                    |
+| Triage queue directory       | `~/Vaults/personal/triage-queue` | Host path to the shared triage-queue directory (same one the audio-to-action pipeline writes to)                             |
 
 ### OCR transcription
 
